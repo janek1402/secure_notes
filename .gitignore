@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Windows metadata from copying files via Explorer
+*:Zone.Identifier
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local planning notes
+PLAN.md
