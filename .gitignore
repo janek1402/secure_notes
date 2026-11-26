@@ -11,3 +11,6 @@
 
 # Local planning notes
 PLAN.md
+
+# Personal Claude Code settings
+.claude/settings.local.json
