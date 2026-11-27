@@ -24,6 +24,8 @@ Projekt będzie pokazywany na rozmowie technicznej, więc muszę rozumieć każd
 6. Gdy coś generujesz, preferuj komendy `artisan make:*` / `ng generate` zamiast pisania plików od zera,
    żebym poznał narzędzia frameworka.
 7. Na koniec każdego etapu zadaj mi 2–3 pytania kontrolne, jakie mógłby zadać rekruter.
+   Pytania, moje odpowiedzi, Twój komentarz i wzorcową odpowiedź zapisuj w `INTERVIEW_PREP.md`
+   (nowa sekcja na każdy etap). Plik jest prywatny – w `.gitignore`, nie commituj go.
 
 ## Środowisko
 - Pracuję w **WSL** (Linux). **Node.js uruchamiam wyłącznie w Dockerze** – nie zakładaj lokalnego `node`/`npm`/`ng`.

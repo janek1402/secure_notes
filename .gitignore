@@ -9,8 +9,9 @@
 .vscode/
 .DS_Store
 
-# Local planning notes
+# Local planning and interview prep notes
 PLAN.md
+INTERVIEW_PREP.md
 
 # Personal Claude Code settings
 .claude/settings.local.json
