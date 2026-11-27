@@ -18,3 +18,14 @@ Poniżej krótki dziennik po każdym etapie: co zrobił agent, co zrobiłem sam 
 - **Po review:** poprawiłem składnię tablicy PHP (pomyliłem ją z literałem JSON), zrezygnowałem z ręcznego
   `json_encode`, przez który odpowiedź miała `Content-Type: text/html`, i znalazłem błąd, w którym stała
   `JSON_UNESCAPED_UNICODE` (256) trafiła na pozycję argumentu `$status` – endpoint zwracał status HTTP 256.
+
+## Etap 2 – Model i migracja
+
+- **Agent:** wygenerował pliki przez `php artisan make:model Note -mf`, uzupełnił model `Note`
+  (`$fillable`, relacja `belongsTo`), relację `hasMany` w `User` i `NoteFactory`, a potem sprawdził
+  w tinkerze relacje, blokadę mass assignment dla `user_id` i kasowanie kaskadowe.
+- **Ja:** sam napisałem migrację tabeli `notes` (klucz obcy `user_id` z `cascadeOnDelete()`,
+  `title` jako `string`, `content` jako `text`). Zaakceptowałem propozycję agenta, żeby pominąć flagę `-c`
+  i kontroler napisać samemu w etapie 3.
+- **Po review:** migracja przeszła bez poprawek; nauczyłem się sprawdzać SQL przed uruchomieniem
+  przez `php artisan migrate --pretend`.
