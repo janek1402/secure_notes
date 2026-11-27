@@ -58,8 +58,9 @@ securenotes/
 - Zwracaj uwagę na OWASP Top 10 (np. mass assignment – `$fillable`, IDOR, XSS w Angularze).
 
 ## Dziennik AI
-Prowadzimy w README sekcję **„Jak korzystałem z AI”**: po każdym etapie dopisz 1–2 zdania,
-co zrobił agent, co zrobiłem sam i co poprawiłem po review. To materiał na rozmowę.
+Prowadzimy dziennik **„Jak korzystałem z AI”** w pliku `AI_USAGE.md` (README zawiera tylko link do niego):
+po każdym etapie dopisz 1–2 zdania, co zrobił agent, co zrobiłem sam i co poprawiłem po review.
+To materiał na rozmowę.
 
 ## Aktualny etap
 Patrz `PLAN.md` – zaznaczony etap z `[>]` jest bieżący.
