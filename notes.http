@@ -1,0 +1,70 @@
+# SecureNotes API – manual requests for VS Code REST Client
+# Variables {{baseUrl}} and {{token}} come from .vscode/settings.json (environment "local",
+# select it with Ctrl+Alt+E). Never put a real token in this file – it is committed.
+
+### Health check (public)
+GET {{baseUrl}}/ping
+Accept: application/json
+
+### Current user (requires token)
+GET {{baseUrl}}/user
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### List my notes
+GET {{baseUrl}}/notes
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Create a note
+# @name createNote
+POST {{baseUrl}}/notes
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Shopping list",
+  "content": "Milk, bread, coffee"
+}
+
+### Show the note created above
+GET {{baseUrl}}/notes/{{createNote.response.body.data.id}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Update the note (PATCH – only changed fields)
+PATCH {{baseUrl}}/notes/{{createNote.response.body.data.id}}
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Shopping list (updated)"
+}
+
+### Delete the note
+DELETE {{baseUrl}}/notes/{{createNote.response.body.data.id}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### --- Error cases ---
+
+### No token → 401
+GET {{baseUrl}}/notes
+Accept: application/json
+
+### Validation error → 422 (missing title, content not a string)
+POST {{baseUrl}}/notes
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "content": 123
+}
+
+### Non-existent note → 404
+GET {{baseUrl}}/notes/999999
+Accept: application/json
+Authorization: Bearer {{token}}

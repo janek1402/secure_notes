@@ -1,8 +1,9 @@
 <?php
 
+use App\Http\Controllers\NoteController;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\JsonResponse;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -11,3 +12,5 @@ Route::get('/user', function (Request $request) {
 Route::get('/ping', function (): JsonResponse {
     return response()->json(['status' => 'ok']);
 });
+
+Route::apiResource('notes', NoteController::class)->middleware('auth:sanctum');
