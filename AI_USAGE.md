@@ -29,3 +29,14 @@ Poniżej krótki dziennik po każdym etapie: co zrobił agent, co zrobiłem sam 
   i kontroler napisać samemu w etapie 3.
 - **Po review:** migracja przeszła bez poprawek; nauczyłem się sprawdzać SQL przed uruchomieniem
   przez `php artisan migrate --pretend`.
+
+## Etap 3 – API CRUD
+
+- **Agent:** wygenerował i wypełnił `StoreNoteRequest`, `UpdateNoteRequest` (reguły z `sometimes` dla PATCH)
+  i `NoteResource` (jawna lista pól), przygotował plik `notes.http` dla VS Code REST Client oraz testowego
+  użytkownika z tokenem, a po każdej metodzie testował endpointy curlem i robił review. Uruchomił też Pinta.
+- **Ja:** napisałem trasę `Route::apiResource` pod `auth:sanctum` i cały `NoteController` – metoda po metodzie
+  (`index`, `store`, `show`, `update`, `destroy`), z `strict_types` i typami zwracanymi.
+- **Po review:** poprawiłem m.in. zbiorczy `update` przez relację (`$user->notes()->update()` zmieniał wszystkie
+  notatki użytkownika zamiast jednej), niepotrzebną walidację w `destroy`, złą kolejność `latest()` w zapytaniu
+  i brakujące importy. Zobaczyłem na własne oczy lukę IDOR (dostęp do cudzej notatki po ID), którą zamykam w etapie 4.
