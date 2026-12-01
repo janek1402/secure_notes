@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use Illuminate\Auth\Access\Response;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Gate;
 
 class UpdateNoteRequest extends FormRequest
 {
     /**
-     * Ownership check is not done here – it will live in NotePolicy (stage 4).
+     * Only the owner may update; others get 404 before validation runs.
      */
-    public function authorize(): bool
+    public function authorize(): Response
     {
-        return true;
+        return Gate::inspect('update', $this->route('note'));
     }
 
     /**

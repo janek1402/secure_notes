@@ -11,6 +11,7 @@ use App\Models\Note;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Gate;
 
 class NoteController extends Controller
 {
@@ -37,6 +38,8 @@ class NoteController extends Controller
      */
     public function show(Note $note): NoteResource
     {
+        Gate::authorize('view', $note);
+
         return new NoteResource($note);
     }
 
@@ -55,6 +58,8 @@ class NoteController extends Controller
      */
     public function destroy(Note $note): Response
     {
+        Gate::authorize('delete', $note);
+
         $note->delete();
 
         return response()->noContent();
