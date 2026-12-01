@@ -40,3 +40,18 @@ Poniżej krótki dziennik po każdym etapie: co zrobił agent, co zrobiłem sam 
 - **Po review:** poprawiłem m.in. zbiorczy `update` przez relację (`$user->notes()->update()` zmieniał wszystkie
   notatki użytkownika zamiast jednej), niepotrzebną walidację w `destroy`, złą kolejność `latest()` w zapytaniu
   i brakujące importy. Zobaczyłem na własne oczy lukę IDOR (dostęp do cudzej notatki po ID), którą zamykam w etapie 4.
+
+## Etap 4 – Rejestracja, logowanie, autoryzacja
+
+- **Agent:** prowadził mnie krok po kroku (wskazówki zamiast gotowego kodu), robił review i po każdej zmianie
+  testował endpointy curlem – także „złośliwie”: cudze ID, błędne dane, pomiar czasów odpowiedzi.
+  Sprawdzał zachowanie frameworka w kodzie `vendor/` (np. że `Hash::check(x, null)` nie liczy bcrypta,
+  kolejność obsługi wyjątków) i uruchamiał Pinta przed commitami. Na moją prośbę podał gotowy kod logowania.
+- **Ja:** napisałem `AuthController` (`register`, `login`, `logout`), Form Requesty, `UserResource`,
+  oba limity w `RateLimiter`, `NotePolicy`, autoryzację w kontrolerze i w `UpdateNoteRequest` oraz
+  ujednolicenie 404 w `bootstrap/app.php`. Sam zdecydowałem o 404 zamiast 403, 401 przy złym logowaniu
+  i o załataniu timing attacku.
+- **Po review:** poprawiłem kilka brakujących importów (`use`), bitowe `|` zamiast sklejania stringów w kluczu limitera,
+  limit liczony tylko po e-mailu (pozwalał zablokować konto ofiary) i `Gate::inspect` bez `return` –
+  test pokazał, że mimo „zabezpieczenia” inny użytkownik nadal mógł edytować cudzą notatkę.
+  Review wyłapał też, że 422 przy walidacji i treść komunikatu 404 zdradzały istnienie cudzych notatek.
