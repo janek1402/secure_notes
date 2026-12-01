@@ -16,4 +16,6 @@ Route::get('/ping', function (): JsonResponse {
 
 Route::post('/register', [AuthController::class, 'register']);
 
+Route::post('/login', [AuthController::class, 'login']);
+
 Route::apiResource('notes', NoteController::class)->middleware('auth:sanctum');
