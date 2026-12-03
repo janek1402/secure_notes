@@ -102,4 +102,27 @@ class AuthTest extends TestCase
 
         $this->assertSame($wrongPassword->json(), $unknownEmail->json());
     }
+
+    public function test_login_is_rate_limited_after_five_attempts(): void
+    {
+        $user = User::factory()->create([
+            'password' => bcrypt('password'),
+        ]);
+
+        for ($i = 0; $i < 5; $i++) {
+            $response = $this->postJson('/api/login', [
+                'email' => $user->email,
+                'password' => 'wrong-password',
+            ]);
+
+            $response->assertUnauthorized();
+        }
+
+        $response = $this->postJson('/api/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertTooManyRequests();
+    }
 }
