@@ -85,4 +85,63 @@ class NoteTest extends TestCase
 
         $this->assertDatabaseMissing('notes', ['user_id' => $bob->id]);
     }
+
+    public function test_owner_can_update_note(): void
+    {
+        $alice = User::factory()->create();
+        $note = Note::factory()->for($alice)->create();
+
+        Sanctum::actingAs($alice);
+
+        $updateData = [
+            'title' => 'Updated Title',
+            'content' => 'Updated content.',
+        ];
+
+        $response = $this->putJson("/api/notes/{$note->id}", $updateData);
+
+        $response->assertOk();
+        $this->assertDatabaseHas('notes', [
+            'id' => $note->id,
+            'title' => 'Updated Title',
+            'content' => 'Updated content.',
+        ]);
+        $response->assertJsonPath('data.title', 'Updated Title');
+    }
+
+    public function test_update_validates_input(): void
+    {
+        $alice = User::factory()->create();
+        $note = Note::factory()->for($alice)->create();
+
+        Sanctum::actingAs($alice);
+
+        $updateData = [
+            'title' => '', // Invalid: title is required
+            'content' => 'Updated content.',
+        ];
+
+        $response = $this->putJson("/api/notes/{$note->id}", $updateData);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['title']);
+        $this->assertDatabaseHas('notes', [
+            'id' => $note->id,
+            'title' => $note->title,
+            'content' => $note->content,
+        ]);
+    }
+
+    public function test_owner_can_delete_note(): void
+    {
+        $alice = User::factory()->create();
+        $note = Note::factory()->for($alice)->create();
+
+        Sanctum::actingAs($alice);
+
+        $response = $this->deleteJson("/api/notes/{$note->id}");
+
+        $response->assertNoContent();
+        $this->assertDatabaseMissing('notes', ['id' => $note->id]);
+    }
 }
