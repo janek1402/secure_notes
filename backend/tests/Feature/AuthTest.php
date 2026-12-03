@@ -143,4 +143,15 @@ class AuthTest extends TestCase
 
         $this->withToken($token)->getJson('/api/user')->assertUnauthorized();
     }
+
+    public function test_login_rejects_non_string_email(): void
+    {
+        $response = $this->postJson('/api/login', [
+            'email' => ['not-a-string'],
+            'password' => 'password',
+        ]);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['email']);
+    }
 }
