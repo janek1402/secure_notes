@@ -39,4 +39,67 @@ class AuthTest extends TestCase
         $this->assertNotSame($data['password'], $user->password);
         $this->assertTrue(Hash::check($data['password'], $user->password));
     }
+
+    public function test_register_fails_with_duplicate_email(): void
+    {
+        $user = User::factory()->create();
+
+        $data = [
+            'name' => 'Jane Doe',
+            'email' => $user->email,
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ];
+
+        $response = $this->postJson('/api/register', $data);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['email']);
+    }
+
+    public function test_user_can_login_and_receives_token(): void
+    {
+        $user = User::factory()->create([
+            'password' => bcrypt('password'),
+        ]);
+
+        $data = [
+            'email' => $user->email,
+            'password' => 'password',
+        ];
+
+        $response = $this->postJson('/api/login', $data);
+
+        $response->assertStatus(200);
+        $response->assertJsonStructure([
+            'token',
+            'user' => ['id', 'name', 'email'],
+        ]);
+
+        $response->assertJsonMissingPath('user.password');
+    }
+
+    public function test_login_fails_with_same_message_for_wrong_password_and_unknown_email(): void
+    {
+        $user = User::factory()->create([
+            'password' => bcrypt('password'),
+        ]);
+
+        $wrongPassword = $this->postJson('/api/login', [
+            'email' => $user->email,
+            'password' => 'wrong-password',
+        ]);
+
+        $wrongPassword->assertStatus(401);
+        $wrongPassword->assertJsonPath('message', 'Invalid credentials.');
+
+        $unknownEmail = $this->postJson('/api/login', [
+            'email' => 'nonexistent@example.com',
+            'password' => 'password',
+        ]);
+
+        $unknownEmail->assertStatus(401);
+
+        $this->assertSame($wrongPassword->json(), $unknownEmail->json());
+    }
 }
