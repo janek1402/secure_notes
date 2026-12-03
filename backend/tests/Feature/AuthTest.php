@@ -125,4 +125,22 @@ class AuthTest extends TestCase
 
         $response->assertTooManyRequests();
     }
+
+    public function test_logout_revokes_current_token(): void
+    {
+        $user = User::factory()->create();
+
+        $token = $user->createToken('test-token')->plainTextToken;
+        $user->createToken('other-device');
+
+        $this->withToken($token)->postJson('/api/logout')->assertNoContent();
+
+        $this->assertDatabaseCount('personal_access_tokens', 1);
+
+        // The guard caches the user between requests in one test;
+        // reset it so the next request really checks the token.
+        $this->app['auth']->forgetGuards();
+
+        $this->withToken($token)->getJson('/api/user')->assertUnauthorized();
+    }
 }
