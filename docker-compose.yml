@@ -33,10 +33,11 @@ services:
       timeout: 5s
       retries: 10
 
-  # Node for Angular – enabled in stage 6 via `--profile frontend`
+  # Angular dev server (Node 22), on :4200; start with `docker compose --profile frontend up -d`
   node:
     image: node:22-alpine
     working_dir: /app
+    command: npx ng serve --host 0.0.0.0 --port 4200
     user: "${UID:-1000}:${UID:-1000}"
     volumes:
       - ./frontend:/app
