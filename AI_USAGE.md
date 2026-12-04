@@ -55,3 +55,17 @@ Poniżej krótki dziennik po każdym etapie: co zrobił agent, co zrobiłem sam 
   limit liczony tylko po e-mailu (pozwalał zablokować konto ofiary) i `Gate::inspect` bez `return` –
   test pokazał, że mimo „zabezpieczenia” inny użytkownik nadal mógł edytować cudzą notatkę.
   Review wyłapał też, że 422 przy walidacji i treść komunikatu 404 zdradzały istnienie cudzych notatek.
+
+## Etap 5 – Testy
+
+- **Agent:** zaproponował PHPUnit i SQLite w pamięci (decyzja moja), objaśniał narzędzia testowe Laravela
+  i robił review. Po każdym teście uruchamiał **testy mutacyjne** – celowo psuł kod aplikacji (np. wyciek hasła
+  w `UserResource`, `Gate::inspect` bez `return`, 403 zamiast 404) i sprawdzał, czy test zrobi się czerwony.
+  Na moją prośbę napisał `setUp()` w `NoteAuthorizationTest`.
+- **Ja:** napisałem wszystkie 19 testów: rejestracja, logowanie, enumeracja kont, rate limiting, logout,
+  zakres listy notatek, mass assignment, CRUD właściciela i ochrona przed IDOR. Napisałem też poprawkę
+  błędu 500 w limiterze, który znalazł mój test.
+- **Po review:** poprawiłem test opisujący nie nasze API (`token_type`, `expires_in`), wysyłanie hasha zamiast
+  hasła w teście limitu, porównywanie tylko `message` zamiast całej odpowiedzi, `$response->` zamiast `$this->`
+  dla asercji PHPUnit oraz wywołanie `parent::setUp()` w testach. Poznałem pułapkę cache guarda między
+  requestami w jednym teście (`forgetGuards()`).
