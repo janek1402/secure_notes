@@ -1,0 +1,19 @@
+<h1>Logowanie</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    E-mail
+    <input formControlName="email" type="email" autocomplete="email" />
+  </label>
+
+  <label>
+    Hasło
+    <input formControlName="password" type="password" autocomplete="current-password" />
+  </label>
+
+  <button type="submit" [disabled]="form.invalid || loading()">Zaloguj</button>
+</form>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
