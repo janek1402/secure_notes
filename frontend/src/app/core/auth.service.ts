@@ -28,4 +28,15 @@ export class AuthService {
   getToken(): string | null {
     return this.token();
   }
+
+  clearToken(): void {
+    localStorage.removeItem(TOKEN_KEY);
+    this.token.set(null);
+  }
+
+  logout(): Observable<void> {
+    return this.http
+      .post<void>(`${environment.apiUrl}/logout`, {})
+      .pipe(tap(() => this.clearToken()));
+  }
 }
