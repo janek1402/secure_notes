@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 
 @Component({
@@ -11,6 +12,8 @@ import { AuthService } from '../../core/auth.service';
 })
 export class Login {
   private readonly auth = inject(AuthService);
+
+  private readonly router = inject(Router);
 
   protected readonly form = new FormGroup({
     email: new FormControl('', {
@@ -36,6 +39,7 @@ export class Login {
     this.auth.login(email, password).subscribe({
       next: () => {
         this.loading.set(false);
+        this.router.navigate(['/notes']);
       },
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);

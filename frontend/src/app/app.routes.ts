@@ -1,7 +1,10 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth-guard';
 import { Login } from './pages/login/login';
+import { Notes } from './pages/notes/notes';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '', redirectTo: 'notes', pathMatch: 'full' },
+  { path: 'notes', component: Notes, canActivate: [authGuard] },
 ];
