@@ -19,4 +19,8 @@ export class NotesService {
       .post<{ data: Note }>(`${environment.apiUrl}/notes`, { title, content })
       .pipe(map((response) => response.data));
   }
+
+  remove(id: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/notes/${id}`);
+  }
 }

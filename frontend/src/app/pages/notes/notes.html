@@ -17,6 +17,10 @@
   }
 </form>
 
+@if (deleteError()) {
+  <p class="error">{{ deleteError() }}</p>
+}
+
 @if (loading()) {
   <p>Ładowanie…</p>
 } @else if (errorMessage()) {
@@ -26,6 +30,7 @@
     <article>
       <h2>{{ note.title }}</h2>
       <p>{{ note.content }}</p>
+      <button type="button" (click)="remove(note)">Usuń</button>
     </article>
   } @empty {
     <p>Nie masz jeszcze notatek.</p>

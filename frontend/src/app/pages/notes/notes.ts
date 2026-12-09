@@ -15,6 +15,7 @@ export class Notes implements OnInit {
   protected readonly notes = signal<Note[]>([]);
   protected readonly loading = signal(true);
   protected readonly errorMessage = signal<string | null>(null);
+
   protected readonly form = new FormGroup({
     title: new FormControl('', {
       nonNullable: true,
@@ -27,6 +28,8 @@ export class Notes implements OnInit {
   });
   protected readonly saving = signal(false);
   protected readonly saveError = signal<string | null>(null);
+
+  protected readonly deleteError = signal<string | null>(null);
 
   ngOnInit(): void {
     this.notesService.list().subscribe({
@@ -60,6 +63,23 @@ export class Notes implements OnInit {
       error: () => {
         this.saveError.set('Nie udało się utworzyć notatki.');
         this.saving.set(false);
+      },
+    });
+  }
+
+  remove(note: Note): void {
+    if (!confirm(`Usunąć notatkę „${note.title}”?`)) {
+      return;
+    }
+
+    this.deleteError.set(null);
+
+    this.notesService.remove(note.id).subscribe({
+      next: () => {
+        this.notes.update((notes) => notes.filter((n) => n.id !== note.id));
+      },
+      error: () => {
+        this.deleteError.set('Nie udało się usunąć notatki.');
       },
     });
   }
