@@ -1,0 +1,16 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable, map } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { Note } from '../models/note';
+
+@Injectable({ providedIn: 'root' })
+export class NotesService {
+  private readonly http = inject(HttpClient);
+
+  list(): Observable<Note[]> {
+    return this.http
+      .get<{ data: Note[] }>(`${environment.apiUrl}/notes`)
+      .pipe(map((response) => response.data));
+  }
+}
