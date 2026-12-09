@@ -1,5 +1,22 @@
 <h1>Moje notatki</h1>
 
+<form [formGroup]="form" (ngSubmit)="create()">
+  <label>
+    Tytuł
+    <input formControlName="title" type="text" />
+  </label>
+
+  <label>
+    Treść
+    <textarea formControlName="content"></textarea>
+  </label>
+
+  <button type="submit" [disabled]="form.invalid || saving()">Dodaj notatkę</button>
+  @if (saveError()) {
+    <p class="error">{{ saveError() }}</p>
+  }
+</form>
+
 @if (loading()) {
   <p>Ładowanie…</p>
 } @else if (errorMessage()) {

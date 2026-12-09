@@ -1,10 +1,10 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NotesService } from '../../core/notes.service';
 import { Note } from '../../models/note';
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule],
   selector: 'app-notes',
   styleUrl: './notes.css',
   templateUrl: './notes.html',
@@ -15,6 +15,18 @@ export class Notes implements OnInit {
   protected readonly notes = signal<Note[]>([]);
   protected readonly loading = signal(true);
   protected readonly errorMessage = signal<string | null>(null);
+  protected readonly form = new FormGroup({
+    title: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.maxLength(255)],
+    }),
+    content: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+  });
+  protected readonly saving = signal(false);
+  protected readonly saveError = signal<string | null>(null);
 
   ngOnInit(): void {
     this.notesService.list().subscribe({
@@ -22,9 +34,32 @@ export class Notes implements OnInit {
         this.notes.set(notes);
         this.loading.set(false);
       },
-      error: (err: HttpErrorResponse) => {
+      error: () => {
         this.errorMessage.set('Nie udało się pobrać notatek.');
         this.loading.set(false);
+      },
+    });
+  }
+
+  create(): void {
+    if (this.form.invalid) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.saveError.set(null);
+
+    const { title, content } = this.form.getRawValue();
+
+    this.notesService.create(title, content).subscribe({
+      next: (note) => {
+        this.notes.update((notes) => [note, ...notes]);
+        this.form.reset();
+        this.saving.set(false);
+      },
+      error: () => {
+        this.saveError.set('Nie udało się utworzyć notatki.');
+        this.saving.set(false);
       },
     });
   }

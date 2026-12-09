@@ -13,4 +13,10 @@ export class NotesService {
       .get<{ data: Note[] }>(`${environment.apiUrl}/notes`)
       .pipe(map((response) => response.data));
   }
+
+  create(title: string, content: string): Observable<Note> {
+    return this.http
+      .post<{ data: Note }>(`${environment.apiUrl}/notes`, { title, content })
+      .pipe(map((response) => response.data));
+  }
 }
