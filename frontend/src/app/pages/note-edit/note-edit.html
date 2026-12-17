@@ -1,0 +1,26 @@
+<h1>Edytuj notatkę</h1>
+
+@if (loading()) {
+  <p>Ładowanie…</p>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <label>
+      Tytuł
+      <input formControlName="title" type="text" />
+    </label>
+
+    <label>
+      Treść
+      <textarea formControlName="content"></textarea>
+    </label>
+    <button type="submit" [disabled]="form.invalid || saving()">Zapisz</button>
+    <a routerLink="/notes">Anuluj</a>
+
+    @if (saveError()) {
+      <p class="error">{{ saveError() }}</p>
+    }
+  </form>
+}
+<a routerLink="/notes">Wróć do listy</a>

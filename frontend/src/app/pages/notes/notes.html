@@ -30,6 +30,7 @@
     <article>
       <h2>{{ note.title }}</h2>
       <p>{{ note.content }}</p>
+      <a [routerLink]="['/notes', note.id, 'edit']">Edytuj</a>
       <button type="button" (click)="remove(note)">Usuń</button>
     </article>
   } @empty {

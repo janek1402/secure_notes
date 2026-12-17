@@ -23,4 +23,16 @@ export class NotesService {
   remove(id: number): Observable<void> {
     return this.http.delete<void>(`${environment.apiUrl}/notes/${id}`);
   }
+
+  get(id: number): Observable<Note> {
+    return this.http
+      .get<{ data: Note }>(`${environment.apiUrl}/notes/${id}`)
+      .pipe(map((response) => response.data));
+  }
+
+  update(id: number, title: string, content: string): Observable<Note> {
+    return this.http
+      .put<{ data: Note }>(`${environment.apiUrl}/notes/${id}`, { title, content })
+      .pipe(map((response) => response.data));
+  }
 }
