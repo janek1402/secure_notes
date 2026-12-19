@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, Injectable, inject, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { finalize, Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { LoginResponse } from '../models/user';
 
@@ -37,6 +37,6 @@ export class AuthService {
   logout(): Observable<void> {
     return this.http
       .post<void>(`${environment.apiUrl}/logout`, {})
-      .pipe(tap(() => this.clearToken()));
+      .pipe(finalize(() => this.clearToken()));
   }
 }

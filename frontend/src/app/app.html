@@ -1,1 +1,8 @@
+<header>
+  <strong>SecureNotes</strong>
+  @if (auth.isLoggedIn()) {
+    <button type="button" (click)="logout()">Wyloguj</button>
+  }
+</header>
+
 <router-outlet />
