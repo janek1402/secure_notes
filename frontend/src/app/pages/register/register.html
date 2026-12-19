@@ -1,0 +1,31 @@
+<h1>Rejestracja</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    Imię
+    <input formControlName="name" type="text" autocomplete="name" />
+  </label>
+
+  <label>
+    E-mail
+    <input formControlName="email" type="email" autocomplete="email" />
+  </label>
+
+  <label>
+    Hasło
+    <input formControlName="password" type="password" autocomplete="new-password" />
+  </label>
+
+  <label>
+    Potwierdzenie hasła
+    <input formControlName="passwordConfirmation" type="password" autocomplete="new-password" />
+  </label>
+
+  <button type="submit" [disabled]="form.invalid || loading()">Zarejestruj</button>
+</form>
+
+<a routerLink="/login">Masz już konto? Zaloguj się</a>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}

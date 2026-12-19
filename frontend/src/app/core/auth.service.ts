@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, Injectable, inject, signal } from '@angular/core';
-import { finalize, Observable, tap } from 'rxjs';
+import { finalize, map, Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { LoginResponse } from '../models/user';
+import { LoginResponse, User } from '../models/user';
 
 const TOKEN_KEY = 'auth_token';
 
@@ -23,6 +23,22 @@ export class AuthService {
         this.token.set(response.token);
       }),
     );
+  }
+
+  register(
+    name: string,
+    email: string,
+    password: string,
+    passwordConfirmation: string,
+  ): Observable<User> {
+    return this.http
+      .post<{ data: User }>(`${environment.apiUrl}/register`, {
+        name,
+        email,
+        password,
+        password_confirmation: passwordConfirmation,
+      })
+      .pipe(map((response) => response.data));
   }
 
   getToken(): string | null {
