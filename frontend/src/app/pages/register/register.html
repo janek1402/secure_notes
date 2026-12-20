@@ -5,16 +5,25 @@
     Imię
     <input formControlName="name" type="text" autocomplete="name" />
   </label>
+  @if (fieldErrors()['name']; as errors) {
+    <p class="error">{{ errors[0] }}</p>
+  }
 
   <label>
     E-mail
     <input formControlName="email" type="email" autocomplete="email" />
   </label>
+  @if (fieldErrors()['email']; as errors) {
+    <p class="error">{{ errors[0] }}</p>
+  }
 
   <label>
     Hasło
     <input formControlName="password" type="password" autocomplete="new-password" />
   </label>
+  @if (fieldErrors()['password']; as errors) {
+    <p class="error">{{ errors[0] }}</p>
+  }
 
   <label>
     Potwierdzenie hasła

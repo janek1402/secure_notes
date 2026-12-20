@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { ValidationErrorResponse } from '../../models/validation-error';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -37,6 +38,8 @@ export class Register {
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly loading = signal(false);
 
+  protected readonly fieldErrors = signal<Record<string, string[]>>({});
+
   submit(): void {
     if (this.form.invalid) {
       return;
@@ -44,6 +47,7 @@ export class Register {
 
     this.loading.set(true);
     this.errorMessage.set(null);
+    this.fieldErrors.set({});
 
     const { name, email, password, passwordConfirmation } = this.form.getRawValue();
 
@@ -60,7 +64,11 @@ export class Register {
       },
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);
-        this.errorMessage.set('Nie udało się utworzyć konta. Spróbuj ponownie.');
+        if (err.status === 422) {
+          this.fieldErrors.set((err.error as ValidationErrorResponse).errors);
+        } else {
+          this.errorMessage.set('Nie udało się utworzyć konta. Spróbuj ponownie.');
+        }
       },
     });
   }
