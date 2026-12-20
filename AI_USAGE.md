@@ -69,3 +69,18 @@ Poniżej krótki dziennik po każdym etapie: co zrobił agent, co zrobiłem sam 
   hasła w teście limitu, porównywanie tylko `message` zamiast całej odpowiedzi, `$response->` zamiast `$this->`
   dla asercji PHPUnit oraz wywołanie `parent::setUp()` w testach. Poznałem pułapkę cache guarda między
   requestami w jednym teście (`forgetGuards()`).
+
+## Etap 6 – Angular
+
+- **Agent:** zaproponował plan (Angular 22 w kontenerze, `localStorage`, Reactive Forms – decyzje moje), sprawdzał
+  generatory przez `--dry-run`, objaśniał nowe pojęcia (DI, Observable, signals, interceptor, guard) i robił review
+  po każdym kroku. Na moją prośbę podał gotowy kod komponentu logowania, obsługi 401 w interceptorze i listy notatek
+  – z wyjaśnieniem każdej linijki. Zdiagnozował serwer `ng serve`, który nie wykrył zmiany pliku.
+- **Ja:** napisałem `AuthService`, guard, trasy, dodawanie, usuwanie i edycję notatek, stronę rejestracji
+  (z własnym sprawdzaniem zgodności haseł) i obsługę błędów 422. Sam zawęziłem porty dev do 127.0.0.1
+  i przeprowadziłem eksperyment XSS: `{{ }}`, `[innerHTML]` z sanitizerem i `bypassSecurityTrustHtml`, który
+  pozwolił odczytać token.
+- **Po review:** poprawiłem m.in. trasy wpisane do dekoratora `@Component`, import `environment.development`
+  zamiast `environment` i wewnętrzny import `inject`, wspólny signal błędu ukrywający całą listę, `formControlName`
+  niezgodny z formularzem oraz `RouterLink` zaimportowany, ale niedodany do `imports`. Zauważyłem, że guard można
+  obejść fałszywym tokenem – co pokazało, że dane chroni backend, a guard to tylko UX.
